@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0c0a09;
+  --color-ivory: #fff9f0;
+  --color-champagne: #d4af70;
+  --font-display: var(--font-bodoni), var(--font-cormorant), "Times New Roman", serif;
+  --font-serif: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-manrope), "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: #0c0a09;
+  color: #fff9f0;
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body:has(.runway-lock) {
+  overflow: hidden;
+  height: 100%;
+}
+
+::selection {
+  background: #d4af70;
+  color: #0c0a09;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 1px solid #d4af70;
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.bagverse-stage {
+  --stage-primary: #490d1c;
+  --stage-secondary: #8b2338;
+  --stage-accent: #d4af70;
+  --stage-text: #fff4e8;
+  --stage-muted: rgba(255, 244, 232, 0.62);
+  --stage-floor: #2a0810;
+  --stage-glow: rgba(139, 35, 56, 0.45);
+}
+
+.contact-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: 58%;
+  height: 4%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.45) 0%, transparent 70%);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.bag-float {
+  animation: bag-float 6.5s ease-in-out infinite;
+}
+
+@keyframes bag-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -8%, 0) rotate(var(--spin, 0deg));
+  }
+  100% {
+    transform: translate3d(var(--drift, 12px), 110vh, 0) rotate(calc(var(--spin, 0deg) + 48deg));
+  }
+}
+
+@keyframes drift-soft {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--spin, 0deg));
+  }
+  50% {
+    transform: translate3d(var(--drift, 10px), -12px, 0) rotate(calc(var(--spin, 0deg) + 8deg));
+  }
+}
+
+.particle-fall {
+  animation: petal-fall var(--duration, 18s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.particle-drift {
+  animation: drift-soft var(--duration, 10s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bag-float,
+  .particle-fall,
+  .particle-drift {
+    animation: none !important;
+  }
+}
+
+.progress-line {
+  transform-origin: left center;
+}
