@@ -17,14 +17,21 @@ export const HandbagPresentation = forwardRef<
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
 
+    let frame = 0;
     const onMove = (event: MouseEvent) => {
-      const x = (event.clientX / window.innerWidth - 0.5) * 18;
-      const y = (event.clientY / window.innerHeight - 0.5) * 12;
-      node.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const x = (event.clientX / window.innerWidth - 0.5) * 14;
+        const y = (event.clientY / window.innerHeight - 0.5) * 10;
+        node.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      });
     };
 
-    window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("mousemove", onMove);
+    };
   }, [collection.id]);
 
   return (
@@ -44,7 +51,9 @@ export const HandbagPresentation = forwardRef<
           src={collection.bag}
           alt={`${collection.name} handbag`}
           fill
-          sizes="(max-width: 768px) 60vw, 380px"
+          priority
+          quality={68}
+          sizes="(max-width: 768px) 45vw, 360px"
           className="object-contain drop-shadow-[0_28px_40px_rgba(0,0,0,0.45)] transition duration-500 group-hover:scale-[1.02]"
         />
       </div>

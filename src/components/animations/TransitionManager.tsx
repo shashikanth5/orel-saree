@@ -11,6 +11,15 @@ export function TransitionManager({ stageRef }: { stageRef: React.RefObject<HTML
   const transitioning = useCollectionStore((state) => state.transitioning);
   const direction = useCollectionStore((state) => state.direction);
   const collection = useCollectionStore((state) => state.collection);
+  const silkReady = useRef(false);
+
+  useEffect(() => {
+    if (!transitioning || silkReady.current) return;
+    const img = new Image();
+    img.decoding = "async";
+    img.src = `/_next/image?url=${encodeURIComponent(collection.fabric)}&w=1080&q=60`;
+    silkReady.current = true;
+  }, [transitioning, collection.fabric]);
 
   useEffect(() => {
     if (!transitioning || running.current || !stageRef.current) return;

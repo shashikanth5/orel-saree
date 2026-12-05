@@ -1,16 +1,21 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef } from "react";
 import { CollectionNavigation } from "@/components/collections/CollectionNavigation";
 import { CollectionScene } from "@/components/collections/CollectionScene";
 import { CollectionSelector } from "@/components/collections/CollectionSelector";
-import { TransitionManager } from "@/components/animations/TransitionManager";
 import { HeroComposition } from "@/components/hero/HeroComposition";
 import { COLLECTION_COUNT, getCollection } from "@/data/collections";
 import { useCollectionStore } from "@/hooks/useCollection";
 import { useKeyboardNavigation } from "@/hooks/useKeyboardNavigation";
 import { useSwipe } from "@/hooks/useSwipe";
-import { preloadImages } from "@/lib/preload/images";
+import { idlePreload } from "@/lib/preload/images";
+
+const TransitionManager = dynamic(
+  () => import("@/components/animations/TransitionManager").then((mod) => mod.TransitionManager),
+  { ssr: false },
+);
 
 export function CollectionManager() {
   const stageRef = useRef<HTMLElement | null>(null);
@@ -38,9 +43,10 @@ export function CollectionManager() {
   });
 
   useEffect(() => {
+    if (!introDone) return;
     const adjacent = [getCollection(index - 1), getCollection(index + 1)];
-    void preloadImages(adjacent.flatMap((item) => [item.model, item.bag, item.fabric]));
-  }, [index]);
+    idlePreload(adjacent.flatMap((item) => [item.model, item.bag]), 750);
+  }, [index, introDone]);
 
   useEffect(() => {
     const onWheel = (event: WheelEvent) => {
@@ -57,7 +63,12 @@ export function CollectionManager() {
 
   return (
     <CollectionScene>
-      <div ref={(node) => { stageRef.current = node; }} className="absolute inset-0">
+      <div
+        ref={(node) => {
+          stageRef.current = node;
+        }}
+        className="absolute inset-0"
+      >
         <div ref={dragRef} className="absolute inset-0 touch-pan-y">
           <HeroComposition />
         </div>

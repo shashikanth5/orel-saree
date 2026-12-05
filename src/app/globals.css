@@ -4,8 +4,8 @@
   --color-ink: #0c0a09;
   --color-ivory: #fff9f0;
   --color-champagne: #d4af70;
-  --font-display: var(--font-bodoni), var(--font-cormorant), "Times New Roman", serif;
-  --font-serif: var(--font-cormorant), "Times New Roman", serif;
+  --font-display: var(--font-bodoni), "Times New Roman", serif;
+  --font-serif: var(--font-bodoni), "Times New Roman", serif;
   --font-sans: var(--font-manrope), "Segoe UI", sans-serif;
 }
 

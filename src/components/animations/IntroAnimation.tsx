@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
 import { useCollectionStore } from "@/hooks/useCollection";
 
 export function IntroAnimation() {
@@ -18,29 +17,33 @@ export function IntroAnimation() {
       return;
     }
 
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        defaults: { ease: "power3.out" },
-        onComplete: finishIntro,
-      });
+    const node = root.current;
+    const frame = window.requestAnimationFrame(() => {
+      node.style.opacity = "1";
+    });
+    const timer = window.setTimeout(() => {
+      node.style.opacity = "0";
+      window.setTimeout(finishIntro, 280);
+    }, 1100);
 
-      tl.fromTo(".intro-mark", { opacity: 0, letterSpacing: "0.55em", y: 18 }, { opacity: 1, letterSpacing: "0.42em", y: 0, duration: 0.55 })
-        .fromTo(".intro-silk", { scaleX: 0, opacity: 0.2 }, { scaleX: 1, opacity: 1, duration: 0.45 }, "-=0.15")
-        .fromTo(".intro-line", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4 }, "-=0.1")
-        .to(root.current, { opacity: 0, duration: 0.35, delay: 0.25 });
-    }, root);
-
-    return () => ctx.revert();
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
   }, [finishIntro, introDone]);
 
   if (introDone) return null;
 
   return (
-    <div ref={root} className="fixed inset-0 z-[70] grid place-items-center bg-[#0a0708]">
+    <div
+      ref={root}
+      className="fixed inset-0 z-[70] grid place-items-center bg-[#0a0708] transition-opacity duration-300"
+      style={{ opacity: 1 }}
+    >
       <div className="relative px-6 text-center">
-        <p className="intro-mark font-display text-4xl tracking-[0.42em] text-[#D4AF70] md:text-5xl">BAGVERSE</p>
-        <div className="intro-silk mx-auto mt-6 h-px w-40 origin-left bg-gradient-to-r from-transparent via-[#D4AF70] to-transparent" />
-        <p className="intro-line mt-5 font-serif text-sm tracking-[0.28em] text-white/70 uppercase md:text-base">
+        <p className="font-display text-4xl tracking-[0.42em] text-[#D4AF70] md:text-5xl">BAGVERSE</p>
+        <div className="mx-auto mt-6 h-px w-40 bg-gradient-to-r from-transparent via-[#D4AF70] to-transparent" />
+        <p className="mt-5 font-serif text-sm tracking-[0.28em] text-white/70 uppercase md:text-base">
           The Art of Carrying Luxury
         </p>
       </div>

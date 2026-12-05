@@ -18,7 +18,8 @@ export const ModelPresentation = forwardRef<HTMLDivElement, { collection: Collec
             alt={`${collection.name} campaign model`}
             fill
             priority
-            sizes="(max-width: 1024px) 90vw, 420px"
+            quality={68}
+            sizes="(max-width: 1024px) 70vw, 420px"
             className="object-contain object-bottom"
           />
         </div>

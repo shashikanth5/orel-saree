@@ -1,19 +1,25 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { HandbagPresentation } from "@/components/handbags/HandbagPresentation";
 import { HeroTypography } from "@/components/hero/HeroTypography";
 import { ModelPresentation } from "@/components/models/ModelPresentation";
-import { ParticleSystem } from "@/components/animations/ParticleSystem";
 import { useCollectionStore } from "@/hooks/useCollection";
+
+const ParticleSystem = dynamic(
+  () => import("@/components/animations/ParticleSystem").then((mod) => mod.ParticleSystem),
+  { ssr: false },
+);
 
 export function HeroComposition() {
   const collection = useCollectionStore((state) => state.collection);
   const spotlight = useCollectionStore((state) => state.spotlight);
   const openSpotlight = useCollectionStore((state) => state.openSpotlight);
+  const introDone = useCollectionStore((state) => state.introDone);
 
   return (
     <div className="relative z-10 flex h-full w-full flex-col px-5 pb-36 pt-24 lg:block lg:px-0 lg:pb-0 lg:pt-0">
-      <ParticleSystem collection={collection} layer="back" />
+      {introDone && <ParticleSystem collection={collection} layer="back" />}
 
       <div
         className="relative order-1 min-h-0 flex-1 lg:absolute lg:inset-y-[8%] lg:left-[32%] lg:z-10 lg:w-[36%] lg:flex-none"
@@ -40,7 +46,7 @@ export function HeroComposition() {
         />
       </div>
 
-      <ParticleSystem collection={collection} layer="fore" />
+      {introDone && <ParticleSystem collection={collection} layer="fore" />}
     </div>
   );
 }

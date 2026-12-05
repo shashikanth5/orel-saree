@@ -23,12 +23,12 @@ export function CollectionScene({ children }: { children: React.ReactNode }) {
       }}
     >
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.14]"
+        className="pointer-events-none absolute inset-0 opacity-30"
         style={{
-          backgroundImage: `url(${collection.fabric})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          mixBlendMode: "soft-light",
+          background: `
+            radial-gradient(circle at 20% 20%, ${collection.palette.accent}22, transparent 45%),
+            radial-gradient(circle at 80% 70%, ${collection.palette.secondary}55, transparent 50%)
+          `,
         }}
         aria-hidden
       />

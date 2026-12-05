@@ -13,6 +13,8 @@ interface ImageFallbackProps {
   height?: number;
   sizes?: string;
   priority?: boolean;
+  quality?: number;
+  loading?: "eager" | "lazy";
   style?: React.CSSProperties;
 }
 
@@ -25,6 +27,8 @@ export function ImageFallback({
   height,
   sizes,
   priority,
+  quality = 70,
+  loading,
   style,
 }: ImageFallbackProps) {
   const [failed, setFailed] = useState(false);
@@ -50,6 +54,8 @@ export function ImageFallback({
       height={fill ? undefined : height}
       sizes={sizes}
       priority={priority}
+      quality={quality}
+      loading={priority ? undefined : loading ?? "lazy"}
       className={className}
       style={style}
       onError={() => setFailed(true)}
